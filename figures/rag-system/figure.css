@@ -1,0 +1,30 @@
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:500 .92rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:border-color .2s}
+.btn:hover{border-color:var(--ice2);color:#fff}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* what I built, and what the knowledge base holds */
+#kg{position:relative;height:clamp(560px,46vw,660px);margin-top:8px}#kg canvas{position:absolute;inset:0;width:100%;height:100%}
+#kg button{position:absolute;transform:translate(-50%,0);min-height:44px;padding:4px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:400 .95rem/1.3 var(--sans);cursor:pointer;white-space:nowrap}
+#kg button b{display:block;font-weight:500}#kg button span{color:var(--ink2);font-size:.85rem}#kg button:hover,#kg button[aria-pressed=true]{background:var(--surface);color:var(--ice)}
+.kg-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}.kg-foot p{margin:0;color:var(--ink)}.kg-note{color:var(--ink2);max-width:70ch;margin:8px 0 32px}
+.know tr{transition:background .2s}.know tr.lit{background:var(--surface)}
+#none{border-top:1px solid var(--line);padding:32px 0 44px}#where .know{margin:8px 0 20px}.built h4{font:500 1.1rem/1.3 var(--sans);margin:28px 0 0}.built p b{font-weight:500;color:var(--ink)}
+.chain.planned>li:not(.pair){border-style:dashed;background:none}
+.built h3{font:400 1.5rem/1.15 var(--serif);margin:0 0 8px}.built p{color:var(--ink2);max-width:64ch;margin:0 0 12px}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,5vw,72px);margin:28px 0 44px}
+#rag{border-top:1px solid var(--line);padding-top:32px;scroll-margin-top:60px}
+.chain{list-style:none;margin:24px 0;padding:0;display:flex;align-items:center;gap:34px}
+.chain>li{position:relative;flex:1 1 0}.chain>li:not(.pair),.chain span{display:block;padding:12px 14px;border:1px solid var(--line3);border-radius:10px;background:var(--surface);text-align:center;font-size:.95rem;line-height:1.35}
+.chain .pair{display:grid;gap:8px;flex-grow:1.5}.chain .off{border-style:dashed;background:none;color:var(--ink2)}
+.chain>li+li::before{content:"\2192";position:absolute;left:-26px;top:50%;transform:translateY(-50%);color:var(--ice)}
+.small-chain{flex-wrap:wrap;gap:8px 26px;margin:18px 0 0}.small-chain>li:not(.pair){flex:none;padding:6px 12px;font-size:.9rem}.small-chain{padding-right:24px}.small-chain>li+li::before{content:none}.small-chain>li:not(:last-child)::after{content:"\2192";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--ice)}
+.know{width:100%;border-collapse:collapse}.know th,.know td{text-align:left;vertical-align:top;padding:14px 24px 14px 0;border-bottom:1px solid var(--line);font-weight:400;color:var(--ink2)}
+.know thead th{font-size:.88rem;color:var(--ink3)}.know tbody th{color:var(--ink);font-weight:500;white-space:nowrap}
+@media (max-width:760px){#kg{height:880px}#kg button{font-size:.88rem;padding-inline:6px}.trio{grid-template-columns:1fr}.chain:not(.small-chain){flex-direction:column;align-items:stretch;gap:30px}.chain:not(.small-chain)>li{flex:none}.chain:not(.small-chain)>li+li::before{content:"\2193";left:50%;top:-15px;transform:translate(-50%,-50%)}
+ .know thead{position:absolute;left:-999px}.know tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.know th,.know td{display:block;border:0;padding:2px 0!important}.know td a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:760px){.layer{grid-template-columns:1fr}}
+
+#knowledge{border:0;padding:0}.chain{margin-top:0}
+
+.know[hidden]{display:none}

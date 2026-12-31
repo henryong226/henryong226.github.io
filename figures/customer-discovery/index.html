@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Market size calculator | Henry Ong</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="figure.css"></head><body>
+<ul class="hb why" id="why"></ul>
+<h3 style="margin:48px 0 22px">Test the number yourself</h3>
+<div class="calc"><form id="calc">
+<label>Extra services, as a share of revenue <output></output><input type="range" name="extra" min="2" max="25" value="10"></label>
+<label>Of that, billed wrong or not at all <output></output><input type="range" name="miss" min="1" max="25" value="10"></label>
+<label>Of that, not caught at month end <output></output><input type="range" name="late" min="10" max="100" value="50"></label>
+<label>Of that, found, billed and paid <output></output><input type="range" name="paid" min="10" max="90" value="49"></label>
+<label>Our fee, as a share of money collected <output></output><input type="range" name="fee" min="10" max="50" value="30"></label>
+<button type="reset">Back to my estimate</button></form>
+<div class="out" aria-live="polite"><p class="big" id="mk"></p><p class="soft">a year, if all 1,113 companies bought it</p>
+<p id="one" class="soft"></p>
+<p class="small">The company count and the $10.7 million average revenue come from the US Census (2022 data). The five shares are my assumptions. I found no published figures, so a pilot has to measure them first.</p></div></div>
+<script src="../figure.js"></script><script src="figure.js"></script>
+</body></html>

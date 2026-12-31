@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agent map figure | Henry Ong</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="figure.css"></head><body>
+<section class="lead" aria-label="The agent map">
+  <div class="side">
+    
+    <p class="sub">Six kinds of request pass through six layers of parts. <span class="pic">Pick a request to follow it, or pick a part to see what it does.</span><span class="nopic">Open any one below to see what it does.</span></p>
+    <fieldset class="legend" id="legend">
+      <legend>Requests</legend>
+    </fieldset>
+    <div class="follow" id="follow" aria-live="polite"><p>Showing all six. Each color is one kind of request.</p></div>
+    <div class="side-foot">
+      <ul class="skey" aria-label="Status of each part">
+        <li><span class="dot"></span>Live: runs today</li>
+        <li><span class="dot designed"></span>Designed: planned, not built</li>
+      </ul>
+      <button class="btn pause" id="pause" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-ico" d="M9 6v12M15 6v12"/></svg><span>Pause motion</span></button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="labels" id="labels"></div>
+    <p class="hint" id="hint" hidden>Drag to turn. Tab or click a part to open it.</p>
+    <aside class="ncard" id="ncard" aria-labelledby="ncard-title" hidden>
+      <button class="close" id="ncard-close" type="button" aria-label="Close this card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="ncard-title"></h2>
+      <div id="ncard-body" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
+
+<details class="list"><summary>Read it as a list</summary><h3>Six requests, step by step</h3><ol class="requests" id="requests">
+      <li class="request" data-req="question" data-color="#8FD3FF" data-stops="rules startchecks helpers resume search logbook">
+        <details><summary><h3><i></i>Your question in a working session</h3></summary>
+        <ol>
+          <li>The session opens. Start checks read the latest job results and name anything broken.</li>
+          <li>The agent loads the working rules.</li>
+          <li>Each message gets matching skills and a note on where I left off.</li>
+          <li>The agent searches my notes as it works.</li>
+          <li>The turn ends with one logbook entry.</li>
+        </ol></details>
+      </li>
+      <li class="request" data-req="helper" data-color="#B9A2FF" data-stops="roles signin reportcheck logbook">
+        <details><summary><h3><i></i>A helper agent starting</h3></summary>
+        <ol>
+          <li>The helper takes one of the written roles.</li>
+          <li>It signs in: what it owns, and what it will return.</li>
+          <li>It does its one job.</li>
+          <li>Its report is checked for the required shape.</li>
+          <li>The helper gets one logbook entry.</li>
+        </ol></details>
+      </li>
+      <li class="request" data-req="capture" data-color="#FFB547" data-stops="approval inbox folders sorter">
+        <details><summary><h3><i></i>A link or email I send myself</h3></summary>
+        <ol>
+          <li>An agent pulls the email into the inbox, once.</li>
+          <li>The sorter fingerprints it and keeps the original unchanged.</li>
+          <li>It proposes a home folder.</li>
+          <li>Strong matches are filed by a rule I set. Unsure ones wait for my approval.</li>
+        </ol></details>
+      </li>
+      <li class="request" data-req="scheduled" data-color="#72E3A6" data-stops="tasks startchecks scheduler audit tidy refresh logbook">
+        <details><summary><h3><i></i>A scheduled job</h3></summary>
+        <ol>
+          <li>The scheduler starts the job on time.</li>
+          <li>The job runs: a merge audit, the nightly tidy-up or a search index refresh.</li>
+          <li>Each run leaves its result in the logbook.</li>
+          <li>Problems it finds become tasks.</li>
+          <li>The next session start reads the result.</li>
+        </ol></details>
+      </li>
+      <li class="request" data-req="landing" data-color="#FF8FA8" data-stops="tasks copies checker merge logbook">
+        <details><summary><h3><i></i>A finished change landing</h3></summary>
+        <ol>
+          <li>A builder claims a task.</li>
+          <li>It works in its own separate copy.</li>
+          <li>The independent checker re-runs the tests on that exact version.</li>
+          <li>The merge gate lets it in only with a pass.</li>
+          <li>The result is logged.</li>
+        </ol></details>
+      </li>
+      <li class="request" data-req="closing" data-color="#E8EDF3" data-stops="tasks checker closecheck">
+        <details><summary><h3><i></i>A task closing</h3></summary>
+        <ol>
+          <li>The checker's verdict comes back.</li>
+          <li>The close check confirms it is a pass.</li>
+          <li>The task is marked done.</li>
+        </ol></details>
+      </li>
+    </ol><h3 class="gap">The six layers and their parts</h3><ol class="layers">
+      <li class="layer" data-layer="0">
+        <div><h3>Rules and roles</h3><p>What each agent may do, and what only I decide.</p></div>
+        <ul class="parts">
+          <li class="part" data-id="rules" data-status="live"><details><summary><h4>Working rules <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Written rules every agent session loads first: how to plan, when to check, when to ask me.</dd>
+            <dt>Without it</dt><dd>Each session invents its own habits, and quality drifts.</dd>
+            <dt>Example</dt><dd class="ex">An agent must show proof before it says something works.</dd></dl></details></li>
+          <li class="part" data-id="roles" data-status="live"><details><summary><h4>Agent roles <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>One written job description per helper: builder, researcher, checker. Each becomes the settings the agent tools read.</dd>
+            <dt>Without it</dt><dd>A helper meant only to read could change files.</dd>
+            <dt>Example</dt><dd class="ex">The checker can run tests but cannot edit code.</dd></dl></details></li>
+          <li class="part" data-id="lessons" data-status="live"><details><summary><h4>Lessons into rules <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>A habit that keeps working across separate sessions is put to me as a new standing rule. I approve it.</dd>
+            <dt>Without it</dt><dd>The same mistake comes back next week.</dd>
+            <dt>Example</dt><dd class="ex">Each approved rule must show it really took effect, or a nightly check flags it.</dd></dl></details></li>
+          <li class="part" data-id="router" data-status="designed"><details><summary><h4>Dedicated router <span class="status">Designed</span></h4></summary><dl>
+            <dt>What it does</dt><dd>A planned agent that decides which helper takes each request. Today the main session does this.</dd>
+            <dt>Without it</dt><dd>Routing stays inside the main session, where it is harder to review.</dd>
+            <dt>Example</dt><dd class="ex">A research question would go straight to the researcher role.</dd></dl></details></li>
+          <li class="part" data-id="approval" data-status="live"><details><summary><h4>My approval <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Anything that leaves my computer, and any source the sorter is unsure about, waits for me.</dd>
+            <dt>Without it</dt><dd>Agents could publish work no person has read.</dd>
+            <dt>Example</dt><dd class="ex">Only I push finished work to GitHub.</dd></dl></details></li>
+        </ul>
+      </li>
+      <li class="layer" data-layer="1">
+        <div><h3>Projects and notes</h3><p>Where work and knowledge live.</p></div>
+        <ul class="parts">
+          <li class="part" data-id="skills" data-status="live"><details><summary><h4>Skill library <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Step-by-step procedures agents load by name instead of working them out again.</dd>
+            <dt>Without it</dt><dd>Agents repeat the same work, a little differently each time.</dd>
+            <dt>Example</dt><dd class="ex">Closing a session always writes a handoff note.</dd></dl></details></li>
+          <li class="part" data-id="folders" data-status="live"><details><summary><h4>Project and topic homes <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Each project and topic has one home folder with its own index.</dd>
+            <dt>Without it</dt><dd>The same fact gets written in two places, and the copies drift apart.</dd>
+            <dt>Example</dt><dd class="ex">A checked source is listed in its topic's index.</dd></dl></details></li>
+          <li class="part" data-id="inbox" data-status="live"><details><summary><h4>Inbox <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>New links, files and emails I send myself land here first, untouched.</dd>
+            <dt>Without it</dt><dd>Raw sources mix with checked notes.</dd>
+            <dt>Example</dt><dd class="ex">An article I shared from my phone.</dd></dl></details></li>
+        </ul>
+      </li>
+      <li class="layer" data-layer="2">
+        <div><h3>Task list</h3><p>What is open, blocked or done.</p></div>
+        <ul class="parts">
+          <li class="part" data-id="tasks" data-status="live"><details><summary><h4>Task list <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Every piece of work is a task with a status and the tasks it waits on.</dd>
+            <dt>Without it</dt><dd>Work gets lost between sessions.</dd>
+            <dt>Example</dt><dd class="ex">A task is opened, claimed by a builder, then closed.</dd></dl></details></li>
+        </ul>
+      </li>
+      <li class="layer" data-layer="3">
+        <div><h3>Safe workspaces</h3><p>Each agent works in its own copy, and one gate merges finished work.</p></div>
+        <ul class="parts">
+          <li class="part" data-id="signin" data-status="live"><details><summary><h4>Helper sign-in <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Before a helper agent starts, it must say what it owns and what it will return.</dd>
+            <dt>Without it</dt><dd>Two helpers can edit the same files at once.</dd>
+            <dt>Example</dt><dd class="ex">A second helper writing the same file is refused.</dd></dl></details></li>
+          <li class="part" data-id="reportcheck" data-status="live"><details><summary><h4>Report check <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>A helper's final report must have the expected shape, and every helper gets one logbook entry.</dd>
+            <dt>Without it</dt><dd>Results come back unusable, or disappear.</dd>
+            <dt>Example</dt><dd class="ex">A report without its required parts is refused.</dd></dl></details></li>
+          <li class="part" data-id="copies" data-status="live"><details><summary><h4>Separate copies <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Each builder works in its own copy of the project, never in the main one.</dd>
+            <dt>Without it</dt><dd>Half-done work leaks into the main copy.</dd>
+            <dt>Example</dt><dd class="ex">Several builders work side by side without colliding.</dd></dl></details></li>
+          <li class="part" data-id="checker" data-status="live"><details><summary><h4>Independent checker <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>A fresh agent that did not build the change re-runs its tests on the exact version.</dd>
+            <dt>Without it</dt><dd>The builder grades its own work.</dd>
+            <dt>Example</dt><dd class="ex">A pass belongs to one exact version of the code.</dd></dl></details></li>
+          <li class="part" data-id="merge" data-status="live"><details><summary><h4>Merge gate <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>The one way finished code reaches the main copy, and only with a passing check.</dd>
+            <dt>Without it</dt><dd>Unchecked code lands.</dd>
+            <dt>Example</dt><dd class="ex">Code without a record of its pass is refused.</dd></dl></details></li>
+        </ul>
+      </li>
+      <li class="layer" data-layer="4">
+        <div><h3>Engine</h3><p>Checks, schedules and health alarms that run without me.</p></div>
+        <ul class="parts">
+          <li class="part" data-id="startchecks" data-status="live"><details><summary><h4>Session start checks <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>When a session opens, it reads the latest job results and names anything broken.</dd>
+            <dt>Without it</dt><dd>A failed overnight job goes unnoticed for days.</dd>
+            <dt>Example</dt><dd class="ex">The first message says which scheduled job failed.</dd></dl></details></li>
+          <li class="part" data-id="helpers" data-status="live"><details><summary><h4>Request helpers <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Each new message gets matching skills and a reminder to step back to the whole system.</dd>
+            <dt>Without it</dt><dd>Agents miss a tool that already exists.</dd>
+            <dt>Example</dt><dd class="ex">Asking for a diagram brings up the diagram skill.</dd></dl></details></li>
+          <li class="part" data-id="closecheck" data-status="live"><details><summary><h4>Close check <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>A task can close only with a passing verdict from the independent checker.</dd>
+            <dt>Without it</dt><dd>"Done" means only that the builder said so.</dd>
+            <dt>Example</dt><dd class="ex">Closing a task without a pass is refused.</dd></dl></details></li>
+          <li class="part" data-id="scheduler" data-status="live"><details><summary><h4>Scheduler <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Runs upkeep jobs on a clock, whether or not I am at the computer.</dd>
+            <dt>Without it</dt><dd>Upkeep happens only when I remember it.</dd>
+            <dt>Example</dt><dd class="ex">Search refresh every hour, tidy-up every night.</dd></dl></details></li>
+          <li class="part" data-id="audit" data-status="live"><details><summary><h4>Merge audit <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Every 15 minutes, checks that each merge has its record of a pass, and files a task if one is missing.</dd>
+            <dt>Without it</dt><dd>A bad merge could sit unnoticed.</dd>
+            <dt>Example</dt><dd class="ex">A missing record becomes a new task.</dd></dl></details></li>
+          <li class="part" data-id="tidy" data-status="live"><details><summary><h4>Nightly tidy-up <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Finds files and tasks that drifted out of date, and reports them.</dd>
+            <dt>Without it</dt><dd>Small errors pile up quietly.</dd>
+            <dt>Example</dt><dd class="ex">If a night is missed, the next session start catches up.</dd></dl></details></li>
+          <li class="part" data-id="sorter" data-status="live"><details><summary><h4>Sorter <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Fingerprints each new source, keeps the original unchanged, and proposes where it belongs. I start it by hand today.</dd>
+            <dt>Without it</dt><dd>Sources get edited or lost, and no one can tell what changed.</dd>
+            <dt>Example</dt><dd class="ex">Strong matches go to their folder by a rule I set. Unsure ones wait for me.</dd></dl></details></li>
+        </ul>
+      </li>
+      <li class="layer" data-layer="5">
+        <div><h3>Memory and search</h3><p>Finding the right note fast.</p></div>
+        <ul class="parts">
+          <li class="part" data-id="resume" data-status="live"><details><summary><h4>Where I left off <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Brings the state of the last session into the new one.</dd>
+            <dt>Without it</dt><dd>Each session starts cold and re-reads everything.</dd>
+            <dt>Example</dt><dd class="ex">A new session knows which task was open.</dd></dl></details></li>
+          <li class="part" data-id="search" data-status="live"><details><summary><h4>Search <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Finds notes by their words and by how they link to each other.</dd>
+            <dt>Without it</dt><dd>Agents read whole folders to find one fact.</dd>
+            <dt>Example</dt><dd class="ex">A question returns a short, ranked list of notes to read.</dd></dl></details></li>
+          <li class="part" data-id="refresh" data-status="live"><details><summary><h4>Index refresh <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>Keeps the search index current as notes change.</dd>
+            <dt>Without it</dt><dd>Search returns stale answers.</dd>
+            <dt>Example</dt><dd class="ex">A quick pass every hour, a deeper one at night.</dd></dl></details></li>
+          <li class="part" data-id="logbook" data-status="live"><details><summary><h4>Logbook <span class="status">Live</span></h4></summary><dl>
+            <dt>What it does</dt><dd>One entry per session turn, per helper, per merge and per scheduled job.</dd>
+            <dt>Without it</dt><dd>No one can check what happened, or when.</dd>
+            <dt>Example</dt><dd class="ex">Each merge leaves a record of its result.</dd></dl></details></li>
+        </ul>
+      </li>
+    </ol></details>
+<script type="importmap">{"imports":{"three":"../three/build/three.module.min.js","three/addons/":"../three/addons/"}}</script><script type="module" src="figure.js"></script>
+</body></html>

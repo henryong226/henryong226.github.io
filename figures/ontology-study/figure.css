@@ -1,0 +1,27 @@
+dl,dd{margin:0}dt{font-weight:500}dd{color:var(--ink2)}
+/* the map: boxes are HTML, the arrows are drawn between them */
+.flow{position:relative;display:flex;justify-content:space-between;align-items:center;padding:132px 0 92px;margin-top:8px}
+.flow.five{padding:96px 40px 88px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.flow button,.flow span{position:relative;display:grid;place-items:center;width:98px;min-height:58px;padding:6px;text-align:center;font:500 .95rem/1.2 var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line3);border-radius:var(--r-m)}
+.flow button{transition:background var(--quick) var(--ease),border-color var(--quick) var(--ease)}
+.flow button:hover{background:var(--surface-hover)}
+.flow button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:var(--on-ice)}
+.flow path{fill:none;stroke:var(--line3);stroke-width:2;transition:stroke var(--quick) var(--ease)}
+.flow path.d{stroke-dasharray:7 6}.flow path.on{stroke:var(--ice)}
+.flow .head{fill:var(--line3);stroke:none}.flow .head.on{fill:var(--ice)}
+.flow .cut{stroke:var(--ink);stroke-width:2.5}
+.flow text{font:400 14px var(--sans);fill:var(--ink2);stroke:var(--bg);stroke-width:7px;stroke-linejoin:round;paint-order:stroke}
+.flow text.on,.flow text.x{fill:var(--ink);font-weight:500}
+.key{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 24px;padding:0;list-style:none;color:var(--ink2);font-size:.92rem}
+.key i{display:inline-block;width:30px;border-top:2px solid var(--ice2);margin-right:10px;vertical-align:middle}.key i.d{border-top-style:dashed}
+.pick{border:1px solid var(--line2);border-radius:var(--r-m);background:var(--bg2);padding:22px 26px;min-height:172px}
+.pick p{color:var(--ink2);margin-bottom:14px}.pick dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px}.pick:empty{display:none}
+.grid{min-width:940px;table-layout:fixed}.grid th[scope=row]{color:var(--ink)}.grid th span{display:block;font-weight:400;font-size:.875rem;color:var(--ink3)}
+.grid td:first-child{color:var(--ink2)}.grid th,.grid td{padding-inline:10px}.grid td:first-of-type{color:var(--ink2)}
+.grid .on{background:var(--surface-on);color:var(--ink)}
+@media (max-width:1079px){
+  .flow,.flow.five{flex-direction:column;align-items:flex-start;gap:50px;padding:16px 0 28px}
+  .flow button,.flow span{width:126px;min-height:48px}
+}
+@media (max-width:760px){.pick dl{grid-template-columns:minmax(0,1fr)}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agent-work warehouse figure | Henry Ong</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="figure.css"></head><body>
+<div class="swap" role="group" aria-label="Choose what the bars show"><button data-m="cost" aria-pressed="true">Cost per finished task</button><button data-m="spend" aria-pressed="false">Spending</button><button data-m="done" aria-pressed="false">Finished tasks</button></div>
+<ul class="legend"><li><i class="k1"></i>First period</li><li><i class="k2"></i>Second period</li><li id="medkey">Dashed line: the middle week</li></ul>
+<div class="chart" id="weeks"></div>
+<p id="say" class="soft" aria-live="polite"></p>
+<p class="small">Costs use public list prices. They are not what I paid. The last week had one finished task.</p>
+<details><summary>See the numbers as a table, and what counts as finished</summary><p class="small">A task counts as finished when it was closed with a written reason and not reopened within 14 days.</p><div class="scroll" tabindex="0" role="region" aria-label="Weekly numbers"><table id="tbl"><thead><tr><th>Week</th><th class="r">Spending</th><th class="r">Finished tasks</th><th class="r">Cost each</th></tr></thead><tbody></tbody></table></div></details>
+<details id="tables"><summary>Explore the 12 tables and the SQL</summary><div class="fig">
+<div class="asks" role="group" aria-label="Questions"></div>
+<div class="grid"><div id="map" role="group" aria-label="The 12 tables"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+<div id="panel" role="region" aria-live="polite" aria-label="The answer"></div></div></div>
+</details>
+<script src="../figure.js"></script><script src="figure.js"></script>
+</body></html>

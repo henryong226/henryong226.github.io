@@ -1,0 +1,28 @@
+/* the figure */
+.fig{border:1px solid var(--line);border-radius:var(--r-m);background:#060A13;margin-top:24px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#strip{position:relative;margin:10px 20px 0;padding-bottom:44px}#strip svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#strip ol{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none}
+#strip button{position:relative;width:100%;height:100%;border:0;border-radius:var(--r-s);background:none;padding:52px 2px 4px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#strip b,#labels b,.num{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface-on);border:2px solid var(--ice);color:var(--ink);font:500 1rem/1 var(--sans)}
+#strip span{margin-top:6px}#strip small{color:var(--ink2);font-size:.84rem;font-weight:400;margin-top:2px}
+#strip [aria-current] b,#labels .on b,.num{background:var(--ice);color:var(--on-ice)}#strip [aria-current] span{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ice)}
+#back{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);background:#060A13;color:#7DF0B2;padding:0 10px;font-size:.88rem;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-block:1px solid var(--line)}
+#stage{position:relative;height:540px;overflow:hidden}#stage canvas{display:block}#wait{position:absolute;left:24px;top:14px;right:24px;color:var(--ink2)}
+#labels{position:absolute;inset:0;pointer-events:none}#labels span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:500;white-space:nowrap;padding:2px 8px;border-radius:6px;background:rgba(6,10,19,.8)}
+#labels b{width:22px;height:22px;font-size:.8rem}#labels .sub{font-weight:400;font-size:.8rem;color:#D6C8FF;padding:1px 6px}#labels i{width:10px;height:10px;border-radius:50%}
+#panel{padding:18px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:auto;max-height:540px}
+#panel h3{display:flex;gap:10px;align-items:center;font-size:1.4rem;margin:0 0 8px}#panel p{margin:6px 0 0;color:var(--ink2)}#panel .row{margin-top:auto;padding-top:14px}
+.terms{margin-top:14px;font-size:.9rem;color:var(--ink2)}details.gl{border:1px solid var(--line2);border-radius:var(--r-s);margin-top:8px;background:var(--bg2)}
+.fig summary{justify-content:space-between;padding:0 12px;font-weight:500}.fig summary::-webkit-details-marker{display:none}.fig summary::after{content:"+";font-size:1.3rem}.fig details[open]>summary::after{content:"\2212"}
+#panel details.gl p{padding:0 12px 10px;margin:0;font-size:.95rem}details.gl p b{color:var(--ink);font-weight:500;display:block}
+.try{padding:16px 20px}#say{min-height:3.2em;margin:10px 0 0}.more{margin:0 20px 18px;border:1px solid var(--line2);border-radius:var(--r-s)}.more>div{padding:0 12px 14px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}.cells i{width:20px;height:20px;border-radius:4px}.key{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--ink2)}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.more label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ink2);min-height:44px}.more input{accent-color:var(--ice);width:150px;height:32px}
+/* counted pictures */
+.tries{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:4px;max-width:900px;margin:18px 0 16px}.tries i{aspect-ratio:1;border-radius:3px}
+.t-in{background:#35557F}.t-check{background:var(--signal)}.t-clash{background:repeating-linear-gradient(45deg,var(--signal) 0 3px,#5A431F 3px 6px)}.t-none{border:1px solid var(--ink3)}
+@media (max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}#panel{max-height:none;border-left:0;border-top:1px solid var(--line)}#panel .row{margin-top:0}}
+@media (max-width:760px){.tries{grid-template-columns:repeat(19,minmax(0,1fr))}}
+@media (max-width:560px){#strip{margin-inline:4px}#strip button{font-size:.84rem;padding-inline:1px}#strip small{font-size:.75rem}#stage{height:460px}}

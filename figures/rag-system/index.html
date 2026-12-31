@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RAG system figure | Henry Ong</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="figure.css"></head><body>
+<ol class="chain" aria-label="How a question is answered"><li>Question</li><li class="pair"><span>Keyword search</span><span>Memory of past work</span><span class="off">Vector search: built, not switched on</span></li><li>Ranked list of notes</li><li>Agent reads them and answers</li></ol>
+      <p>Keyword search is the default. Agents can also search past work, or combine the two. On 35 fixed questions, the combined search put a right note in its top eight 25 times. It missed my target for ranking that note near the top.</p>
+      <p><b>Why vector search is off.</b> In an early test of 20 questions, adding it found the right note 12 times instead of 7. But each search took about 6 seconds instead of 0.4.</p>
+<h3 class="gap">What it searches</h3><p class="soft">Pick a field to see how many notes it holds.</p><section id="knowledge"><div id="kg-wrap" hidden><div id="kg"><canvas aria-hidden="true"></canvas></div>
+      <div class="kg-foot"><p id="kg-say" aria-live="polite"></p><button class="btn" id="kg-pause" type="button">Pause</button></div>
+      <p class="kg-note">Drawn from real counts on December 23, 2026: 320 notes, their 3,738 sections and 4,019 links. A bright dot is a note and a small dot is a section inside it. Only one link joins two fields, so connecting them comes next.</p></div>
+    <table class="know" hidden><thead><tr><th scope="col">Field</th><th scope="col">Methods and ideas saved</th><th scope="col">Where I used the field</th></tr></thead><tbody>
+      <tr><th scope="row">Agent engineering</th><td>Agent patterns, memory types, reliability, when to use a helper agent</td><td><a target="_parent" href="../../projects/software-factory/">Software Factory</a></td></tr>
+      <tr><th scope="row">Search and RAG</th><td>Vector indexes, search quality measures, agent memory</td><td>This project</td></tr>
+      <tr><th scope="row">Machine learning</th><td>Logistic regression, tree ensembles, nearest neighbors, naive Bayes, k-means</td><td><a target="_parent" href="../../projects/intent-classifier/">Intent classifier benchmark</a></td></tr>
+      <tr><th scope="row">Statistics</th><td>Hypothesis tests, chi-square, ANOVA, confidence intervals, Bayes</td><td><a target="_parent" href="../../projects/trading-volume/">Trading volume after earnings</a></td></tr>
+      <tr><th scope="row">Optimization</th><td>Shortest path, maximum flow, dynamic programming, decisions under uncertainty</td><td><a target="_parent" href="../../projects/build-or-sell/">Build-or-sell model</a></td></tr>
+      <tr><th scope="row">Data and SQL</th><td>Window functions, recursive queries, running totals, top results per group</td><td><a target="_parent" href="../../projects/agent-work-warehouse/">Agent-work data warehouse</a></td></tr>
+      <tr><th scope="row">Technology strategy</th><td>Technology curves, disruption, AI competition</td><td><a target="_parent" href="../../projects/academic-case-studies/">Academic case studies</a></td></tr>
+    </tbody></table></section>
+<script src="data.js"></script><script src="figure.js"></script>
+</body></html>
