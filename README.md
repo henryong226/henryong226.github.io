@@ -1,3 +1,3 @@
-# Portfolio
+# Henry’s Portfolio
 
-[Visit Henry Ong's portfolio](https://henryong226.github.io/)
+[Visit Henry’s Portfolio](https://henryong226.github.io/)
